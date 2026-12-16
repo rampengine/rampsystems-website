@@ -66,7 +66,7 @@
   /* Without videos the slider shows client results (already in the page). With videos, they take over. */
   if (T.length) $$("[data-testimonials]").forEach(function (sec) {
     var host = $(".track,.tgrid", sec), all = host.classList.contains("tgrid"), tail = $("[data-tail]", sec);
-    if (tail) tail.textContent = "Hear it from our clients";
+    if (tail) tail.textContent = "Here's what our clients say";
     host.textContent = ""; sec.hidden = false;
     T.forEach(function (t) { host.appendChild(card(t, !all)); });
   });
