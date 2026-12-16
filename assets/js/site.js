@@ -29,47 +29,42 @@
     mains.forEach(function (m) { sio.observe(m); });
   }
 
-  /* Sliders */
+  /* Sliders: arrows move one screenful, card by card, and wrap around at the ends */
   $$(".slider").forEach(function (s) {
-    var t = $(".track,.tr-track", s); if (!t) return;
+    var t = $(".track,.tr-track", s), goal = null, timer; if (!t || !t.children.length) return;
+    function go(to) {
+      goal = to; t.style.scrollSnapType = "none"; clearTimeout(timer);
+      t.scrollTo({ left: to, behavior: calm ? "auto" : "smooth" });
+      timer = setTimeout(function () { if (Math.abs(t.scrollLeft - goal) > 2) t.scrollLeft = goal; t.style.scrollSnapType = ""; goal = null; }, 750);
+    }
     $$(".arrow", s).forEach(function (a) {
       a.addEventListener("click", function () {
-        var dir = a.classList.contains("next") ? 1 : -1, max = t.scrollWidth - t.clientWidth - 4, to = t.scrollLeft + dir * t.clientWidth;
-        if (dir > 0 && t.scrollLeft >= max) to = 0; if (dir < 0 && t.scrollLeft <= 4) to = t.scrollWidth;
-        t.scrollTo({ left: to, behavior: calm ? "auto" : "smooth" });
+        var first = t.children[0].offsetLeft, stops = [], max = t.scrollWidth - t.clientWidth, now = goal == null ? t.scrollLeft : goal;
+        $$(":scope > *", t).forEach(function (c) { var x = Math.min(c.offsetLeft - first, max); if (stops.indexOf(x) < 0) stops.push(x); });
+        stops.sort(function (p, q) { return p - q; });
+        var step = stops.length > 1 ? stops[1] - stops[0] : t.clientWidth, per = Math.max(1, Math.round(t.clientWidth / step)), cur = 0;
+        stops.forEach(function (x, n) { if (Math.abs(x - now) < Math.abs(stops[cur] - now)) cur = n; });
+        var last = stops.length - 1, next = a.classList.contains("next");
+        go(next ? (cur >= last ? 0 : stops[Math.min(cur + per, last)]) : (cur <= 0 ? stops[last] : stops[Math.max(cur - per, 0)]));
       });
     });
   });
 
-  /* Testimonials */
-  var T = window.RAMP_TESTIMONIALS || [];
-  function player(src) {
-    var m, url = null;
-    if ((m = src.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/))) url = "https://www.youtube-nocookie.com/embed/" + m[1];
-    else if ((m = src.match(/vimeo\.com\/(?:video\/)?(\d+)/))) url = "https://player.vimeo.com/video/" + m[1];
-    else if ((m = src.match(/wistia\.(?:com|net)\/(?:medias|embed\/iframe)\/(\w+)/))) url = "https://fast.wistia.net/embed/iframe/" + m[1];
-    var v;
-    if (url) { v = el("iframe"); v.src = url; v.loading = "lazy"; v.allow = "fullscreen; picture-in-picture"; v.allowFullscreen = true; v.title = "Client testimonial video"; }
-    else { v = el("video"); v.src = src; v.controls = true; v.preload = "metadata"; v.playsInline = true; }
-    return v;
+  /* Testimonial videos: the player loads only when a video section comes near the screen */
+  var vids = $$("wistia-player");
+  if (vids.length) {
+    var started = false, start = function () {
+      if (started) return; started = true;
+      var add = function (src, mod) { var e = document.createElement("script"); e.src = src; e.async = true; if (mod) e.type = "module"; document.head.appendChild(e); };
+      add("https://fast.wistia.com/player.js");
+      vids.map(function (v) { return v.getAttribute("media-id"); }).filter(function (id, n, all) { return all.indexOf(id) === n; })
+        .forEach(function (id) { add("https://fast.wistia.com/embed/" + id + ".js", true); });
+    };
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { vio.disconnect(); start(); } }, { rootMargin: "600px 0px" });
+      $$("[data-testimonials]").forEach(function (x) { vio.observe(x); });
+    } else start();
   }
-  function card(t, seeAll) {
-    var c = el("article", "tcard"), box = el("div", "tvid"), copy = el("div", "tcopy");
-    box.appendChild(player(t.video));
-    if (t.stars) { var st = el("div", "stars", "★★★★★".slice(0, t.stars)); st.setAttribute("role", "img"); st.setAttribute("aria-label", t.stars + " out of 5 stars"); copy.appendChild(st); }
-    if (t.quote) copy.appendChild(el("p", "", "“" + t.quote + "”"));
-    var f = el("footer"); f.appendChild(el("span", "", "– " + t.name + (t.trade ? ", " + t.trade : "")));
-    if (seeAll) { var a = el("a", "", "See All →"); a.href = "results.html"; f.appendChild(a); }
-    copy.appendChild(f);
-    c.appendChild(box); c.appendChild(copy); return c;
-  }
-  /* Without videos the slider shows client results (already in the page). With videos, they take over. */
-  if (T.length) $$("[data-testimonials]").forEach(function (sec) {
-    var host = $(".track,.tgrid", sec), all = host.classList.contains("tgrid"), tail = $("[data-tail]", sec);
-    if (tail) tail.textContent = "Here's what our clients say";
-    host.textContent = ""; sec.hidden = false;
-    T.forEach(function (t) { host.appendChild(card(t, !all)); });
-  });
 
   /* Pressed-button groups */
   function seg(root, cb) {
