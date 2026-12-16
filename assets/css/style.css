@@ -440,20 +440,6 @@ button{font:inherit;color:inherit}
 .s-body dt{font-weight:700;font-size:.84rem;border-radius:6px;padding:4px 10px;background:var(--bg);text-align:center}
 .s-body dt.bad{background:var(--red-wash);color:var(--red)}.s-body dt.good{background:var(--green-wash);color:#11603D}
 .s-body dd{margin:0;font-size:.98rem;color:#3A4056}
-/* example plans by trade */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.plan{background:var(--white);color:var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.p-img{position:relative}.p-img img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;background:#CFD3DE}
-.p-img::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(18,22,43,.88))}
-.p-img h3{position:absolute;z-index:1;left:20px;bottom:14px;color:var(--white);font-size:1.4rem}
-.p-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1;font-size:.95rem}
-.p-body p b,.p-l{display:block;color:var(--gold-deep);font-size:.86rem;margin-bottom:3px}.p-l{margin:4px 0 -4px}
-.p-body ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.p-body li a{display:grid;grid-template-columns:24px 1fr;gap:11px;align-items:center;text-decoration:none;padding:8px 10px;margin-inline:-10px;border-radius:8px;line-height:1.4}
-.p-body li a:hover{background:var(--bg)}
-.p-body li .lgo,.p-body li .ico{width:22px;height:22px}
-.p-go{margin-top:auto;padding-top:8px;color:var(--gold-deep);font-weight:700;text-decoration:none}.p-go:hover{text-decoration:underline}
-.white .stats4 b{color:#C98718}.white .stats4 span{color:var(--muted)}
 /* blog */
 .sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
 .sec-top h2{font-size:clamp(1.9rem,4vw,2.8rem)}
@@ -535,14 +521,12 @@ button{font:inherit;color:inherit}
   .hero-art::before{width:340px;height:340px}
   .n1{left:-6px;top:41%}.n2{right:-6px;top:57%}.n3{left:-6px;bottom:13%}
   .posts,.stories{grid-template-columns:1fr}
-  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
   .logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .frow h3 .lgo{width:32px;height:32px}.p-hero h1 .lgo{width:40px;height:40px}
 }
 @media (max-width:600px){
   .note{padding:8px 11px 8px 9px;gap:8px}.note .lgo{width:22px;height:22px}.note b{font-size:.8rem}.note small{font-size:.7rem}
   .hero h1{font-size:min(2.1rem,8.9vw)}
-  .plans{grid-template-columns:1fr}
   .s-body{padding:22px 20px 26px}.s-body dl>div{grid-template-columns:1fr;gap:6px;justify-items:start}.s-nums{left:20px;right:20px}
   .chip{top:14px;right:14px}.frow:nth-of-type(even) .chip{left:14px}
   .post{grid-template-columns:1fr}.post img{height:190px;min-height:0}
