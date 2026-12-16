@@ -43,7 +43,6 @@
 
   /* Testimonials */
   var T = window.RAMP_TESTIMONIALS || [];
-  var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
   function player(src) {
     var m, url = null;
     if ((m = src.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/))) url = "https://www.youtube-nocookie.com/embed/" + m[1];
@@ -56,22 +55,20 @@
   }
   function card(t, seeAll) {
     var c = el("article", "tcard"), box = el("div", "tvid"), copy = el("div", "tcopy");
-    if (t) {
-      box.appendChild(player(t.video));
-      if (t.stars) { var st = el("div", "stars", "★★★★★".slice(0, t.stars)); st.setAttribute("role", "img"); st.setAttribute("aria-label", t.stars + " out of 5 stars"); copy.appendChild(st); }
-      if (t.quote) copy.appendChild(el("p", "", "“" + t.quote + "”"));
-      var f = el("footer"); f.appendChild(el("span", "", "– " + t.name + (t.trade ? ", " + t.trade : "")));
-      if (seeAll) { var a = el("a", "", "See All →"); a.href = "results.html"; f.appendChild(a); } copy.appendChild(f);
-    } else {
-      c.classList.add("slot"); box.textContent = "Client video goes here";
-      copy.appendChild(el("p", "", "What your client says in the video goes here.")); var g = el("footer"); g.appendChild(el("span", "", "– Client name, trade")); copy.appendChild(g);
-    }
+    box.appendChild(player(t.video));
+    if (t.stars) { var st = el("div", "stars", "★★★★★".slice(0, t.stars)); st.setAttribute("role", "img"); st.setAttribute("aria-label", t.stars + " out of 5 stars"); copy.appendChild(st); }
+    if (t.quote) copy.appendChild(el("p", "", "“" + t.quote + "”"));
+    var f = el("footer"); f.appendChild(el("span", "", "– " + t.name + (t.trade ? ", " + t.trade : "")));
+    if (seeAll) { var a = el("a", "", "See All →"); a.href = "results.html"; f.appendChild(a); }
+    copy.appendChild(f);
     c.appendChild(box); c.appendChild(copy); return c;
   }
-  $$("[data-testimonials]").forEach(function (sec) {
-    var host = $(".track,.tgrid", sec), all = host.classList.contains("tgrid");
-    if (!T.length && !local) { sec.hidden = true; return; }
-    (T.length ? T : [null, null, null, null, null, null].slice(0, all ? 6 : 4)).forEach(function (t) { host.appendChild(card(t, !all)); });
+  /* Without videos the slider shows client results (already in the page). With videos, they take over. */
+  if (T.length) $$("[data-testimonials]").forEach(function (sec) {
+    var host = $(".track,.tgrid", sec), all = host.classList.contains("tgrid"), tail = $("[data-tail]", sec);
+    if (tail) tail.textContent = "Hear it from our clients";
+    host.textContent = ""; sec.hidden = false;
+    T.forEach(function (t) { host.appendChild(card(t, !all)); });
   });
 
   /* Pressed-button groups */
