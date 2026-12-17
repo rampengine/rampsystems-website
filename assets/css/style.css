@@ -534,3 +534,16 @@ button{font:inherit;color:inherit}
 @media (max-width:900px) and (min-width:821px){.hero h1{font-size:2.35rem}}
 .bal{display:block;text-wrap:balance}
 @media (min-width:821px){.cgrid{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}}
+.cal{padding:10px;min-height:640px;max-width:980px;margin-inline:auto}.cal iframe{display:block;min-height:620px}
+.wa-row{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:600}
+.btn.wa{background:#25D366;color:#06301A;box-shadow:0 10px 22px -12px rgba(18,140,70,.8)}.btn.wa:hover{background:#3BE07A}
+.btn.wa .lgo{width:26px;height:26px}
+.ty{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;max-width:1040px}
+.ty .pg-h,.ty .p-sub{text-align:left;margin-left:0}
+.ty img{width:100%;height:auto;max-height:520px;object-fit:contain}
+.ty-list{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.ty-list li{counter-increment:s;background:var(--white);border-radius:14px;padding:18px 20px 18px 68px;position:relative;box-shadow:0 18px 36px -28px rgba(20,24,42,.5),0 0 0 1px rgba(20,24,42,.05)}
+.ty-list li::before{content:counter(s);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-weight:700;display:grid;place-items:center}
+.ty-list b{display:block}
+.ty .wa-row{align-items:flex-start}
+@media (max-width:820px){.ty{grid-template-columns:1fr}.ty img{max-height:300px;order:-1}}
