@@ -24,8 +24,9 @@
 .lp-price{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;font-style:italic;margin-top:10px}
 .lp-vid{margin:28px auto 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--navy);box-shadow:0 26px 50px -30px rgba(20,24,42,.7),0 0 0 1px rgba(20,24,42,.06)}
 .lp-vid wistia-player,.lp-vid iframe{display:block;width:100%;height:100%;border:0}
-.lp-vid .slot{height:100%;display:grid;place-content:center;gap:12px;color:var(--on-navy);padding:20px;font-size:.95rem}
-.lp-vid .slot i{width:74px;height:52px;border-radius:12px;background:var(--gold);display:grid;place-items:center;margin-inline:auto}
+.lp-vid .slot{width:100%;height:100%;display:grid;place-content:center;border:0;padding:20px;cursor:pointer;background:radial-gradient(60% 80% at 50% 50%,rgba(237,171,66,.22),transparent 70%),var(--navy)}
+.lp-vid .slot i{transition:transform .15s}.lp-vid .slot:hover i{transform:scale(1.1)}
+.lp-vid .slot i{width:96px;height:68px;border-radius:12px;background:var(--gold);display:grid;place-items:center;margin-inline:auto}
 .lp-vid .slot i::before{content:"";border-left:18px solid var(--gold-ink);border-block:11px solid transparent;margin-left:4px}
 .lp-step{margin-top:26px;font-weight:700;font-size:clamp(1rem,2.4vw,1.25rem);line-height:1.4}
 .lp-step u{text-underline-offset:3px}
@@ -49,7 +50,7 @@
 .lp-dlg header p{color:var(--muted);font-size:.92rem;margin-top:6px}
 .lp-dlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:1.4rem;line-height:1}
 .lp-dlg .x:hover{background:var(--line)}
-.lp-dlg .ghl{padding:6px 10px 12px;min-height:640px}
+.lp-dlg .ghl{padding:52px 10px 12px;min-height:640px}
 @media (max-width:640px){.lp-head{padding-top:18px}.lp-vid{border-radius:10px}.lp-proof{padding-top:40px}}
 </style>
 </head>
@@ -63,7 +64,7 @@
   <!-- PRICE: add your price line here, e.g. <p class="lp-price">$000/mo 👇</p> -->
   <div class="lp-vid">
     <!-- MAIN VIDEO: replace the slot below with <wistia-player media-id="YOUR_ID" aspect="1.7778"></wistia-player> -->
-    <div class="slot"><i aria-hidden="true"></i><span>Video coming soon</span></div>
+    <button class="slot" type="button" data-open-form aria-label="See how it works"><i aria-hidden="true"></i></button>
   </div>
   <p class="lp-step"><u>Step 1:</u> Watch this quick video to see what we do and how we help you grow</p>
   <p class="lp-cta"><button class="btn" type="button" data-open-form>Click to See How it Works</button><small>Free 30-minute call.</small></p>
@@ -74,7 +75,7 @@
 
 <dialog class="lp-dlg" id="lp-form" aria-labelledby="lp-form-h">
   <button class="x" type="button" data-close-form aria-label="Close">&times;</button>
-  <header><h2 id="lp-form-h">Let's Get You <b>More Jobs</b></h2><p>Tell us about your business and pick a time. It takes about a minute.</p></header>
+  <h2 class="sr" id="lp-form-h">Let's get you more jobs</h2>
   <div class="ghl" data-form-slot></div>
 </dialog>
 
@@ -84,8 +85,8 @@
   var dlg = document.getElementById("lp-form"), slot = dlg.querySelector("[data-form-slot]"), loaded = false;
   function load() {
     if (loaded) return; loaded = true;
-    /* The same Ramp Systems form used on the Book A Call page, loaded only when asked for */
-    slot.innerHTML = '<iframe src="https://api.leadconnectorhq.com/widget/form/2HI5pz68aYt973vA2cJy" style="width:100%;height:100%;border:none;border-radius:8px" id="inline-2HI5pz68aYt973vA2cJy" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="RAMP Systems - Form" data-height="615" data-layout-iframe-id="inline-2HI5pz68aYt973vA2cJy" data-form-id="2HI5pz68aYt973vA2cJy" title="RAMP Systems - Form"></iframe>';
+    /* Ramp Systems survey, loaded only when asked for */
+    slot.innerHTML = '<iframe src="https://api.leadconnectorhq.com/widget/survey/7ARoraCB63vEUVOwNkpS" style="border:none;width:100%;" scrolling="no" id="7ARoraCB63vEUVOwNkpS" title="survey" data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>';
     var s = document.createElement("script"); s.src = "https://link.msgsndr.com/js/form_embed.js"; document.body.appendChild(s);
   }
   document.querySelectorAll("[data-open-form]").forEach(function (b) {
